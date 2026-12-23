@@ -1,7 +1,7 @@
-// Study Tracker Service Worker — v2.3.7
+// Study Tracker Service Worker — v2.4.1
 // Strategy: Network-first for core files, Cache-first for CDN assets
 
-const VERSION = 'v2.3.7';
+const VERSION = 'v2.4.1';
 const CACHE_CORE = `study-tracker-core-${VERSION}`;
 const CACHE_CDN  = 'study-tracker-cdn-v1';
 
