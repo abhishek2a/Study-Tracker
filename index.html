@@ -253,7 +253,8 @@ body {
 .sr-hero-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .sr-exam-title{font-size:1.05rem;font-weight:800;color:var(--text);letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;word-break:break-word}
 .sr-pill-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sr-pill-countdown{background:rgba(84,162,255,0.14);color:var(--blue);border:1px solid rgba(84,162,255,0.3);padding:4px 11px;border-radius:99px;font-size:0.72rem;font-weight:700;font-family:var(--mono);letter-spacing:-0.01em;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sr-pill-countdown{background:rgba(84,162,255,0.16);color:var(--text);border:1px solid rgba(84,162,255,0.45);padding:4px 11px;border-radius:99px;font-size:0.72rem;font-weight:700;font-family:var(--mono);letter-spacing:-0.01em;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sr-pill-countdown.past{background:rgba(40,212,142,0.14);color:var(--green);border-color:rgba(40,212,142,0.4)}
 .sr-pill-target{background:rgba(224,149,0,0.12);color:var(--accent);border:1px solid rgba(224,149,0,0.25);padding:4px 11px;border-radius:99px;font-size:0.72rem;font-weight:700;font-family:var(--mono);white-space:nowrap}
 .sr-readiness-wrap{margin-bottom:16px;width:100%;max-width:100%}
 .sr-readiness-labels{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:0.82rem;width:100%}
@@ -326,12 +327,12 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .cl input[type=checkbox]:checked::before{transform:scale(1)}
 .cl input[type=checkbox]:checked+span{text-decoration:line-through;color:var(--dim);opacity:0.65}
 #splash{position:fixed;inset:0;height:100dvh;z-index:1000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s cubic-bezier(.4,0,.2,1),visibility .4s}
-#splash::before{content:"";position:absolute;width:260px;height:260px;background:radial-gradient(circle,rgba(84,162,255,0.12),transparent 70%);border-radius:50%;pointer-events:none}
+#splash::before{content:"";position:absolute;width:min(320px,88vw);height:min(320px,88vw);background:radial-gradient(circle,rgba(84,162,255,0.12),transparent 70%);border-radius:50%;pointer-events:none}
 #splash.splash-done{opacity:0;visibility:hidden;pointer-events:none}
 #splash.splash-done .splash-icon{animation:none}
 .splash-icon{font-size:2.8rem;margin-bottom:-6px;filter:drop-shadow(0 4px 16px rgba(84,162,255,0.3));animation:splashPulse 2s ease-in-out infinite}
 @keyframes splashPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:1}}
-.splash-logo{font-size:2.4rem;font-weight:800;letter-spacing:-.04em;color:var(--text);position:relative;z-index:1}
+.splash-logo{font-size:clamp(1.75rem,8vw,2.4rem);font-weight:800;letter-spacing:-.04em;color:var(--text);position:relative;z-index:1;max-width:92vw;padding:0 12px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .splash-logo span{color:var(--accent);background:linear-gradient(135deg,var(--accent),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .splash-sub{font-size:.72rem;font-family:var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-top:-4px;opacity:.8}
 .splash-bar{width:160px;height:3px;background:var(--s2);border:1px solid var(--border);border-radius:99px;overflow:hidden;margin-top:16px;position:relative;z-index:1;box-shadow:0 0 12px rgba(84,162,255,0.15)}
@@ -361,8 +362,8 @@ input[type="text"]:focus-visible,input[type="email"]:focus-visible,input[type="p
 .profile-btn{display:flex;align-items:center;gap:7px;padding:5px 10px 5px 6px;background:transparent;border:none;border-radius:8px;cursor:pointer;font-family:var(--font);transition:.15s;color:var(--text)}
 .profile-btn:hover{background:var(--s2)}
 .profile-avatar{width:28px;height:28px;border-radius:50%;background:var(--blue);display:grid;place-content:center;font-size:.72rem;font-weight:700;color:#fff;flex-shrink:0;text-transform:uppercase;letter-spacing:.03em}
-.profile-name{font-size:.76rem;font-weight:600;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(max-width:480px){.profile-name{max-width:64px}}
+.profile-name{font-size:.76rem;font-weight:600;max-width:116px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:480px){.profile-name{max-width:84px}}
 .profile-drop{
   position:absolute;top:calc(100% + 8px);right:0;
   background:var(--s1);border:1px solid rgba(255,255,255,.07);border-radius:18px;
@@ -381,7 +382,7 @@ input[type="text"]:focus-visible,input[type="email"]:focus-visible,input[type="p
   transform:scale(1) translateY(0);
 }
 .pd-user{padding:14px 14px 12px;border-bottom:1px solid var(--border);margin-bottom:4px}
-.pd-user-name{font-size:.94rem;font-weight:700;color:var(--text);letter-spacing:-.025em;font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,sans-serif}
+.pd-user-name{font-size:.94rem;font-weight:700;color:var(--text);letter-spacing:0;font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,sans-serif;white-space:pre-wrap;word-break:break-word}
 .pd-user-email{font-size:.68rem;color:var(--dim);margin-top:3px;word-break:break-all;letter-spacing:.005em}
 .pd-stats-block{display:flex;flex-direction:column;gap:1px;padding:4px;border-bottom:1px solid var(--border);margin-bottom:4px}
 .pd-stat-row{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:9px;transition:.12s}
@@ -969,7 +970,7 @@ input[type="text"]:focus-visible,input[type="email"]:focus-visible,input[type="p
     <div class="wn-hdr" style="position:relative;">
       <button class="lb-close" id="wn-close-icon" aria-label="Close What's New" style="position:absolute;top:14px;right:16px;">✕</button>
       <div class="wn-badge">🎉 What's New</div>
-      <div class="wn-title" id="wn-title">Version 2.4.1</div>
+      <div class="wn-title" id="wn-title">Version 2.4.2</div>
       <div class="wn-sub" id="wn-sub">Here's what changed in this update</div>
     </div>
     <div class="wn-body" id="wn-body" tabindex="-1">
@@ -1253,8 +1254,8 @@ input[type="text"]:focus-visible,input[type="email"]:focus-visible,input[type="p
       <button class="tnav" onclick="jmp('#syllabus-sec')" aria-label="Jump to Syllabus">📚 <span class="tl">Syllabus</span></button>
       <div class="profile-wrap">
         <button class="profile-btn" id="profile-btn" aria-label="Profile menu" aria-haspopup="true">
-          <div class="profile-avatar" id="profile-avatar">?</div>
-          <span class="profile-name" id="profile-name">Account</span>
+          <div class="profile-avatar" id="profile-avatar">•</div>
+          <span class="profile-name" id="profile-name">Loading…</span>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="opacity:.4;flex-shrink:0"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         </button>
         <div class="profile-drop" id="profile-drop" role="menu">
@@ -1281,7 +1282,7 @@ input[type="text"]:focus-visible,input[type="email"]:focus-visible,input[type="p
           <button class="pd-item" id="pd-settings-item" role="menuitem">⚙️ Settings</button>
           <div class="pd-sep"></div>
           <button class="pd-item danger" id="signout-item" role="menuitem">Sign out</button>
-          <div id="app-version-disp" style="padding:6px 12px 4px;font-size:.58rem;font-family:var(--mono);color:var(--text);opacity:.4;text-align:center">v2.4.1</div>
+          <div id="app-version-disp" style="padding:6px 12px 4px;font-size:.58rem;font-family:var(--mono);color:var(--text);opacity:.4;text-align:center">v2.4.2</div>
         </div>
       </div>
     </div>
@@ -1362,15 +1363,16 @@ input[type="text"]:focus-visible,input[type="email"]:focus-visible,input[type="p
       <div style="margin-top:4px;padding-top:16px;border-top:1px solid var(--border)">
         <label style="display:block;font-size:.72rem;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">Release Notes</label>
         <button id="settings-whats-new-btn" class="auth-btn" style="background:var(--s2);color:var(--text);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;margin:0">
-          <span id="settings-whats-new-text">View What's New (v2.4.1)</span>
+          <span id="settings-whats-new-text">View What's New (v2.4.2)</span>
         </button>
       </div>
       <div style="margin-top:4px;padding-top:16px;border-top:1px solid var(--border)">
         <label style="display:block;font-size:.72rem;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">Change Name</label>
         <div style="display:flex;gap:8px">
-          <input type="text" id="settings-name-input" style="flex:1;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:.9rem;color:var(--text);font-family:var(--font);outline:none">
+          <input type="text" id="settings-name-input" placeholder="Enter your name" style="flex:1;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:.9rem;color:var(--text);font-family:var(--font);outline:none">
           <button id="settings-name-save" class="auth-btn" style="width:auto;margin:0;padding:0 16px">Save</button>
         </div>
+        <div id="settings-name-msg" style="font-size:.7rem;font-family:var(--mono);margin-top:6px;min-height:14px;color:var(--dim)"></div>
       </div>
       <div>
         <button id="settings-reset-pw" class="auth-btn" style="background:var(--s3);color:var(--text);border:1px solid var(--border)">Send Password Reset Email</button>
@@ -1383,6 +1385,7 @@ input[type="text"]:focus-visible,input[type="email"]:focus-visible,input[type="p
         </div>
       </div>
       <div style="margin-top:4px;padding-top:16px;border-top:1px solid var(--border)">
+        <button id="settings-export-btn" class="auth-btn" style="background:var(--s2);color:var(--text);border:1px solid var(--border);margin-bottom:8px;">Export Progress Backup (JSON)</button>
         <button id="settings-reset-btn" class="auth-btn" style="background:var(--s2);color:var(--text);border:1px solid var(--border);margin-bottom:8px;">Reset Course Progress</button>
         <button id="settings-delete-btn" class="auth-btn" style="background:transparent;color:var(--red);border:1px solid rgba(224,80,80,.4)">Delete Account</button>
       </div>
@@ -1691,11 +1694,33 @@ async function submitAuth(){
 };
 
 async function doSignOut(){
+  if (!confirm('Sign out? Local offline cache, deferred items, and course selection on this device will be cleared for privacy.')) return;
   try {
     await signOut(auth);
   } catch (e) { console.error('Signout failed', e); }
-  const curCourse = (typeof remoteData !== 'undefined' && remoteData.activeCourse) || localStorage.getItem('cached_ac') || (COURSE_DATA['ACCA26_P2'] ? 'ACCA26_P2' : DEFAULT_COURSE);
-  remoteData = { activeCourse: curCourse, courses: [curCourse] };
+  ['cached_ac', 'cseb_deferred', 'cseb_exam_edge'].forEach(k => safeLSRemove(k));
+  deferred = {};
+  currentUid = null;
+  _lastAppliedJSON = '';
+  _lastPendingHtml = '';
+  window._lastDayCardCacheKey = null;
+  window._lastReviseHtml = '';
+  window.initialLoadComplete = false;
+  const oldCoach = document.getElementById('study-intelligence-panel');
+  if (oldCoach) oldCoach.remove();
+  const cInp = $('pd-course-input'); if (cInp) cInp.value = '';
+  const cErr = $('pd-course-err'); if (cErr) cErr.textContent = '';
+  remoteData = { activeCourse: DEFAULT_COURSE, courses: [DEFAULT_COURSE] };
+  window.remoteData = remoteData;
+  ['stats-overlay','settings-overlay','exam-edge-overlay','aa-schedule-overlay','log-session-overlay','whats-new-overlay'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.dataset.modalOpen = '0';
+    if (id === 'whats-new-overlay') el.classList.remove('open');
+    else if (id === 'stats-overlay') { el.style.opacity = '0'; el.style.display = 'none'; }
+    else { el.style.opacity = '0'; el.style.visibility = 'hidden'; }
+  });
+  syncPageScrollLock();
   if (typeof renderOfflineShell === 'function') renderOfflineShell(true);
   const appEl = $('app'); if(appEl) appEl.classList.add('visible');
   const authEl = $('auth-overlay'); if(authEl) authEl.classList.add('hidden');
@@ -1771,7 +1796,7 @@ try {
   });
 } catch(err) { console.warn('Auth button wire error:', err); }
 
-const APP_VERSION = '2.4.1';
+const APP_VERSION = '2.4.2';
 // Course data registry — add new courses here as COURSE_CODES[key]
 const COURSE_CODES={'CSEB11':'CSEB','CAT09':'Asst Secretary','ACCA26':'ACCA FR','ACCA26_P2':'ACCA FR','CLERK26':'CSEB Clerk','AA26':'ACCA AA','EXAM_EDGE':'Exam Edge (FR)'};
 const DEFAULT_COURSE='ACCA26_P2';
@@ -3164,9 +3189,23 @@ function deferDate(date,cardEl){
   else renderPending();
 }
 
+function undeferDate(date){
+  delete deferred[date];
+  try{localStorage.setItem('cseb_deferred',JSON.stringify(deferred));}catch(e){}
+  _lastPendingHtml='';
+  renderPending();
+}
+window.undeferDate = undeferDate;
+function fmtReturnIn(ms){
+  const mins = Math.max(1, Math.ceil(ms / 60000));
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return h > 0 ? `${h}h ${m}m` : `${m}m`;
+}
 let _lastPendingHtml='';
 let _lastCourseForPending = '';
 let _pendingExpanded = false;
+let _deferredExpanded = false;
 let confettiFired = false;
 function renderPending(){
   const activeCourse = remoteData.activeCourse || DEFAULT_COURSE;
@@ -3174,35 +3213,57 @@ function renderPending(){
     _lastPendingHtml = '';
     _lastCourseForPending = activeCourse;
     _pendingExpanded = false;
+    _deferredExpanded = false;
   }
-  const {labels}=getCourseData(),pc=$('pendingcard'),pending=getPending();
+  const {sch,labels}=getCourseData(),pc=$('pendingcard'),pending=getPending();
   if(!pc) return;
+  const nowMs = Date.now();
+  const deferredEntries = Object.entries(deferred)
+    .filter(([dt, until]) => until > nowMs && dt < ts() && sch[dt] && sch[dt].ids && sch[dt].ids.some(id => !remoteData[id]))
+    .sort((a, b) => a[0].localeCompare(b[0]));
+  let deferredHtml = '';
+  if (deferredEntries.length > 0) {
+    const defRows = _deferredExpanded ? deferredEntries.map(([dt, until]) => {
+      const [dy, dm, dd] = dt.split('-').map(Number);
+      const dLabel = new Date(dy, dm - 1, dd).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      const title = (sch[dt] && (sch[dt].l || sch[dt].title)) || dLabel;
+      return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--s2);border:1px solid var(--border);border-radius:10px;font-size:.76rem;margin-top:6px;">
+        <div style="min-width:0;flex:1;"><strong style="color:var(--text);">${escapeHTML(title)}</strong><div style="font-size:.66rem;font-family:var(--mono);color:var(--dim);">${dLabel} · returns in ${fmtReturnIn(until - nowMs)}</div></div>
+        <button type="button" class="defer-btn undefer-btn" data-undefer-date="${dt}" style="color:var(--blue);border-color:rgba(84,162,255,.35);">Undo</button>
+      </div>`;
+    }).join('') : '';
+    deferredHtml = `<div style="margin-top:8px;">
+      <button type="button" class="pending-toggle-btn" data-deferred-toggle="1" style="color:var(--dim);font-size:.74rem;padding:8px 12px;">⏸️ ${deferredEntries.length} deferred day${deferredEntries.length > 1 ? 's' : ''} · ${_deferredExpanded ? 'Hide' : 'Show / Undo'}</button>
+      ${defRows}
+    </div>`;
+  }
   if(!pending.length){
-    const html='<div class="no-pending">🎉 All caught up!</div>';
+    const html='<div class="no-pending">🎉 All caught up!</div>' + deferredHtml;
     if(_lastPendingHtml===html)return;
-    if(_lastPendingHtml !== '' && window.initialLoadComplete) triggerConfetti();
-    _lastPendingHtml=html;pc.innerHTML=html;return;
+    if(_lastPendingHtml !== '' && !deferredEntries.length && window.initialLoadComplete) triggerConfetti();
+    _lastPendingHtml=html;pc.innerHTML=html;
   } else {
     confettiFired = false;
+    const PENDING_LIMIT = 3;
+    const visiblePending = _pendingExpanded ? pending : pending.slice(0, PENDING_LIMIT);
+    const hiddenCount = pending.length - visiblePending.length;
+    let html=visiblePending.map(({date,s,unchecked})=>{
+      const [py,pm,pd]=date.split('-').map(Number);
+      const dl=new Date(py,pm-1,pd).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+      const items=unchecked.map(id=>`<li><label><input type="checkbox" class="pending-ds" data-id="${id}" ${remoteData[id]?'checked':''}><span>${labels[id]||id}</span></label></li>`).join('');
+      return `<div class="day-card pending-card" style="margin-bottom:10px">
+        <div class="day-top"><h2>⚠ ${s.l || s.title || 'Pending Topics'}</h2><div style="display:flex;gap:6px;align-items:center;flex-shrink:0"><span class="day-badge">${dl}</span><button class="defer-btn" data-date="${date}">Defer 24h</button></div></div>
+        <div class="day-sub">Complete pending topics</div>
+        <ul class="cl">${items}</ul></div>`;
+    }).join('');
+    if (pending.length > PENDING_LIMIT) {
+      html += `<button type="button" class="pending-toggle-btn" data-pending-toggle="1">${_pendingExpanded ? `▲ Show fewer pending days` : `▼ Show all ${pending.length} pending days (+${hiddenCount} more)`}</button>`;
+    }
+    html += deferredHtml;
+    if(_lastPendingHtml===html)return; // no change — skip repaint
+    _lastPendingHtml=html;
+    pc.innerHTML=html;
   }
-  const PENDING_LIMIT = 3;
-  const visiblePending = _pendingExpanded ? pending : pending.slice(0, PENDING_LIMIT);
-  const hiddenCount = pending.length - visiblePending.length;
-  let html=visiblePending.map(({date,s,unchecked})=>{
-    const [py,pm,pd]=date.split('-').map(Number);
-    const dl=new Date(py,pm-1,pd).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-    const items=unchecked.map(id=>`<li><label><input type="checkbox" class="pending-ds" data-id="${id}" ${remoteData[id]?'checked':''}><span>${labels[id]||id}</span></label></li>`).join('');
-    return `<div class="day-card pending-card" style="margin-bottom:10px">
-      <div class="day-top"><h2>⚠ ${s.l || s.title || 'Pending Topics'}</h2><div style="display:flex;gap:6px;align-items:center;flex-shrink:0"><span class="day-badge">${dl}</span><button class="defer-btn" data-date="${date}">Defer 24h</button></div></div>
-      <div class="day-sub">Complete pending topics</div>
-      <ul class="cl">${items}</ul></div>`;
-  }).join('');
-  if (pending.length > PENDING_LIMIT) {
-    html += `<button type="button" class="pending-toggle-btn" data-pending-toggle="1">${_pendingExpanded ? `▲ Show fewer pending days` : `▼ Show all ${pending.length} pending days (+${hiddenCount} more)`}</button>`;
-  }
-  if(_lastPendingHtml===html)return; // no change — skip repaint
-  _lastPendingHtml=html;
-  pc.innerHTML=html;
   if (!window._pendingCardListenerAttached) {
     window._pendingCardListenerAttached = true;
     pc.addEventListener('change', e => {
@@ -3216,6 +3277,18 @@ function renderPending(){
       }
     });
     pc.addEventListener('click', e => {
+      const undeferBtn = e.target.closest('.undefer-btn');
+      if (undeferBtn) {
+        undeferDate(undeferBtn.getAttribute('data-undefer-date'));
+        return;
+      }
+      const defToggle = e.target.closest('[data-deferred-toggle]');
+      if (defToggle) {
+        _deferredExpanded = !_deferredExpanded;
+        _lastPendingHtml = '';
+        renderPending();
+        return;
+      }
       const toggleBtn = e.target.closest('.pending-toggle-btn');
       if (toggleBtn) {
         _pendingExpanded = !_pendingExpanded;
@@ -3759,7 +3832,7 @@ function renderSyllabus(){
           <label title="Kaplan"><input type="checkbox" id="${id}_kap"> <span>Kaplan</span></label>
           <label title="BPP"><input type="checkbox" id="${id}_bpp"> <span>BPP</span></label>
           <label title="Study Hub"><input type="checkbox" id="${id}_sh"> <span>Study Hub</span></label>
-          <label title="Examiners Report"><input type="checkbox" id="${id}_er"> <span title="Examiners Report">Examiners Report</span></label>
+          <label title="Examiner's Report"><input type="checkbox" id="${id}_er"> <span title="Examiner's Report">Examiner's Report</span></label>
         </div>`;
       }
       return `<li><label><input type="checkbox" id="${id}"><span>${escapeHTML(labels[id]||id)}${partBadge}</span></label>${subBoxes}</li>`;
@@ -3803,6 +3876,18 @@ function bindSyllabus(){
     sg.addEventListener('change', e => {
       const b = e.target;
       if (b.matches('.main-sl input[type=checkbox]') && !b.closest('.q-practice') && !b.id.endsWith('_kap') && !b.id.endsWith('_bpp') && !b.id.endsWith('_sh') && !b.id.endsWith('_er')) {
+        const activeC = remoteData.activeCourse || DEFAULT_COURSE;
+        const pmSym = typeof getActivePartMap === 'function' ? getActivePartMap(activeC) : null;
+        const ch = (pmSym && pmSym.parentToChildren && pmSym.parentToChildren[b.id]) ? pmSym.parentToChildren[b.id] : null;
+        if (ch && ch.length > 1) {
+          const { labels: symLabels } = getCourseData();
+          const tName = symLabels[b.id] || b.id;
+          const action = b.checked ? 'Mark' : 'Unmark';
+          if (!confirm(`${action} all ${ch.length} sessions of "${tName}"?\n\nTip: Use Today's Plan, AA Schedule, or Log Study Session to tick individual sessions.`)) {
+            b.checked = !b.checked;
+            return;
+          }
+        }
         onCheck(b.id, b.checked);
       } else if (b.closest('.q-practice')) {
         // Save question practice checkbox via debounced batch write
@@ -3897,13 +3982,14 @@ function updateAll(){
     }
     // Use getCourseExamTarget as single source of truth for drawer countdown
     const target = typeof getCourseExamTarget === 'function' ? getCourseExamTarget(_ac) : null;
-    const examDiff = (target && !target.isPostponed && target.daysLeft >= 0) ? target.daysLeft : -1;
+    const rawDiff = (target && !target.isPostponed) ? (typeof target.rawDaysLeft === 'number' ? target.rawDaysLeft : target.daysLeft) : null;
+    const examLabel = !target || target.isPostponed ? 'TBA' : (rawDiff > 0 ? rawDiff + 'd' : (rawDiff === 0 ? 'Today!' : 'Passed'));
     const streak=calcStreak(_ac);
     const ps=$('pd-stats');
     if(ps)ps.innerHTML=`
       <div class="pd-stat-row"><span class="pd-stat-label">Complete</span><span class="pd-stat-value">${pct}%</span></div>
       <div class="pd-stat-row"><span class="pd-stat-label">Streak</span><span class="pd-stat-value">${streak}d</span></div>
-      <div class="pd-stat-row"><span class="pd-stat-label">To exam</span><span class="pd-stat-value">${examDiff>0?examDiff+'d':examDiff===0?'Today!':'TBA'}</span></div>`;
+      <div class="pd-stat-row"><span class="pd-stat-label">To exam</span><span class="pd-stat-value">${examLabel}</span></div>`;
     if (typeof checkAndNotify === 'function') { clearTimeout(window._coachTimer); window._coachTimer = setTimeout(checkAndNotify, 2000); }
     if (typeof renderStudyTip === 'function') renderStudyTip();
   });
@@ -4140,13 +4226,15 @@ function getCourseExamTarget(courseKey) {
   const examMs = Date.UTC(ey, em - 1, ed);
   const [ty, tm, td] = todayStr.split('-').map(Number);
   const todayMs = Date.UTC(ty, tm - 1, td);
-  const daysLeft = Math.max(0, Math.round((examMs - todayMs) / 86400000));
+  const rawDaysLeft = Math.round((examMs - todayMs) / 86400000);
+  const daysLeft = Math.max(0, rawDaysLeft);
 
   return {
     courseKey: c,
     dateStr,
     examMs,
     daysLeft,
+    rawDaysLeft,
     name,
     shortName,
     subjectCode,
@@ -4363,6 +4451,8 @@ function onCheck(id, val) {
   if (typeof syncAAScheduleIfOpen === 'function') syncAAScheduleIfOpen();
   window._lastReviseHtml = ''; // reset cache on every check so SR section is always fresh
   if (typeof renderRevisions === 'function') renderRevisions();
+  if (typeof checkAndNotify === 'function') { clearTimeout(window._coachTimer); checkAndNotify(); }
+  if (typeof isOverlayOpen === 'function' && isOverlayOpen('stats-overlay') && typeof openStats === 'function') openStats(true);
   if (typeof renderPending === 'function') renderPending();
 }
 
@@ -4382,7 +4472,10 @@ function getRevisionsDue(){
       if (!remoteData[id] && !s.completed) return false;
       if (!activeLabels[id]) return false;
       if (id.startsWith('aa_we_')) return false;
-      if (pmDue && pmDue.childToParent[id]) return false;
+      if (pmDue && pmDue.childToParent[id]) {
+        const pid = pmDue.childToParent[id];
+        if (remoteData[pid] && remoteData._sr && remoteData._sr[pid]) return false;
+      }
       if (examTarget && !examTarget.isPostponed && examTarget.daysLeft > 0 && s.next && s.next >= examTarget.dateStr) {
         s.next = addDaysStr(examTarget.dateStr, -1);
         if (s.next < today) s.next = today;
@@ -4429,7 +4522,10 @@ function renderRevisions(){
       if (!remoteData[id] && !s.completed) return false; // must be completed or logged
       if (!activeLabels[id]) return false;              // must belong to active course
       if (id.startsWith('aa_we_')) return false;
-      if (pmRev && pmRev.childToParent[id]) return false;
+      if (pmRev && pmRev.childToParent[id]) {
+        const pid = pmRev.childToParent[id];
+        if (remoteData[pid] && remoteData._sr && remoteData._sr[pid]) return false;
+      }
       if (seenIds.has(id)) return false;                // deduplicate same id
       seenIds.add(id);
       if (!s.next && s.completed) s.next = s.completed;
@@ -4574,9 +4670,13 @@ function renderRevisions(){
           </div>
         </div>
         <div class="sr-pill-group">
-          ${examTarget && !examTarget.isPostponed && daysLeft > 0 ? `
-            <div class="sr-pill-countdown">⏰ ${daysLeft} Days to ${examTarget.shortName}</div>
-          ` : ''}
+          ${examTarget && !examTarget.isPostponed ? (
+            (typeof examTarget.rawDaysLeft === 'number' ? examTarget.rawDaysLeft : daysLeft) > 0
+              ? `<div class="sr-pill-countdown">⏰ ${examTarget.rawDaysLeft ?? daysLeft} Days to ${examTarget.shortName}</div>`
+              : (examTarget.rawDaysLeft === 0
+                  ? `<div class="sr-pill-countdown">🔥 ${examTarget.shortName} Today!</div>`
+                  : `<div class="sr-pill-countdown past">✅ ${examTarget.shortName} Passed</div>`)
+          ) : ''}
           <div class="sr-pill-target">🏆 ${examTarget ? examTarget.targetScore : '90+ Rank Holder'}</div>
         </div>
       </div>
@@ -4753,7 +4853,7 @@ function renderRevisions(){
           <div style="background:var(--s2);border:1px dashed var(--border);border-radius:14px;padding:26px 20px;text-align:center;width:100%;">
             <span style="font-size:2rem;display:block;margin-bottom:8px;">📚</span>
             <strong style="color:var(--text);font-size:0.94rem;display:block;margin-bottom:4px;">No Revision Topics Yet</strong>
-            <span style="font-size:0.78rem;color:var(--dim);">Tick completed standards in the syllabus above or log a study session to kick off your spaced repetition schedule for ${examTarget ? examTarget.shortName : 'exam day'}!</span>
+            <span style="font-size:0.78rem;color:var(--dim);">Tick completed topics in the syllabus below or log a study session to kick off your spaced repetition schedule for ${examTarget ? examTarget.shortName : 'exam day'}!</span>
           </div>
         `;
       }
@@ -4993,6 +5093,8 @@ function renderCourses(data){
 }
 
 // wire add-course button (runs once after DOM ready)
+const _pdCourseInpEl = document.getElementById('pd-course-input');
+if (_pdCourseInpEl) _pdCourseInpEl.addEventListener('input', () => { const er = $('pd-course-err'); if (er) er.textContent = ''; });
 const addBtn = document.getElementById('pd-course-add-btn');
 if (addBtn) {
   addBtn.addEventListener('click',async function(e){
@@ -5007,7 +5109,7 @@ if (addBtn) {
     if(!code){err.textContent='Enter a code.';return;}
     if(!COURSE_CODES[code]){err.textContent='Invalid code.';return;}
     const existing=remoteData.courses||[DEFAULT_COURSE];
-    if(existing.includes(code)){err.textContent='Already added.';return;}
+    if(existing.includes(code)){err.textContent='Already added — click it above to switch.';return;}
     let updated=[...existing,code];
     if (code === 'ACCA26_P2' && updated.includes('ACCA26')) {
       updated = updated.filter(c => c !== 'ACCA26');
@@ -5130,18 +5232,20 @@ function logActivity(courseKey) {
   return remoteData._courseActivity[c];
 }
 
-async function openStats() {
+async function openStats(refreshOnly = false) {
   const overlay = $('stats-overlay');
   if (!overlay) return;
   
-  // Animate in (avoid layout thrashing — use rAF instead of offsetHeight)
-  overlay.style.display = 'block';
-  overlay.style.transform = 'none';
-  requestAnimationFrame(() => {
-    overlay.style.opacity = '1';
-    overlay.style.pointerEvents = 'auto';
-  });
-  recordModalOpen('stats-overlay', 'stats-overlay');
+  if (!refreshOnly) {
+    // Animate in (avoid layout thrashing — use rAF instead of offsetHeight)
+    overlay.style.display = 'block';
+    overlay.style.transform = 'none';
+    requestAnimationFrame(() => {
+      overlay.style.opacity = '1';
+      overlay.style.pointerEvents = 'auto';
+    });
+    recordModalOpen('stats-overlay', 'stats-overlay');
+  }
   
   // Calculate Stats
   const activeCourse = remoteData.activeCourse || DEFAULT_COURSE;
@@ -5952,7 +6056,7 @@ async function handleAutoTransitions(){
 }
 
 // ── WHAT'S NEW & UPDATE LIFECYCLE ───────────────────────────────────────
-const WHATS_NEW_VERSION = '2.4.1'; // bump this to force What's New popup for all users
+const WHATS_NEW_VERSION = '2.4.2'; // bump this to force What's New popup for all users
 
 let _pendingUpdateWorker = null;
 
@@ -6019,33 +6123,26 @@ function buildWhatsNewHTML(){
 
   return `
     <div class="wn-section">
-      <div class="wn-section-lbl" style="color:var(--accent);">✨ What's New &mdash; v${APP_VERSION} · Smooth Scroll, Mobile Polish &amp; Accurate AA Readiness</div>
+      <div class="wn-section-lbl" style="color:var(--accent);">✨ What's New &mdash; v${APP_VERSION} · QA Fixes, Individual Session Logging &amp; Privacy</div>
       <div class="wn-item">
         <div class="wn-item-icon">🎯</div>
         <div class="wn-item-text">
-          <div class="wn-item-title">Accurate Session-Weighted AA Exam Readiness &amp; Stats</div>
-          <div class="wn-item-desc">Exam Readiness, Simulated Exam Score, Smart Coach, and Statistics now weight AA across all 30 class sessions and use coverage-weighted retention so completing one small topic no longer inflates readiness.</div>
+          <div class="wn-item-title">Individual AA Session Logging &amp; Live SR Tracking</div>
+          <div class="wn-item-desc">Log Study Session now lists Parts 1–6 individually for AA (no more accidental 6/6 section checks), Full Syllabus confirms bulk parent toggles, and Spaced Repetition activates immediately on individual completed sessions.</div>
         </div>
       </div>
       <div class="wn-item">
-        <div class="wn-item-icon">⚡</div>
+        <div class="wn-item-icon">🔄</div>
         <div class="wn-item-text">
-          <div class="wn-item-title">Zero-Lag Scrolling &amp; Full Keyboard Navigation</div>
-          <div class="wn-item-desc">Removed scroll-behavior bottlenecks, heavy card GPU layers, and ghost-overlay pointer traps. Added instant keyboard scrolling (Arrows, j/k, PageUp/Down, Space, Home/End, Escape) and compact collapsible Pending Topics.</div>
+          <div class="wn-item-title">Deferred Topic Restore, Live Stats &amp; Export Backup</div>
+          <div class="wn-item-desc">Deferred days now show return time with one-tap Undo, Statistics and Onboarding Checklist refresh immediately on every check or log deletion, and Settings now includes JSON backup export and inline name validation.</div>
         </div>
       </div>
       <div class="wn-item">
-        <div class="wn-item-icon">📱</div>
+        <div class="wn-item-icon">🔒</div>
         <div class="wn-item-text">
-          <div class="wn-item-title">Mobile Bottom-Sheet &amp; Layout Optimization</div>
-          <div class="wn-item-desc">Upgraded modals with 100dvh bottom sheets, drag handles, safe-area padding, single-row AA filter pills, un-squished Exam Edge active cards, and a clean 2-column Stats grid on phones.</div>
-        </div>
-      </div>
-      <div class="wn-item">
-        <div class="wn-item-icon">📅</div>
-        <div class="wn-item-text">
-          <div class="wn-item-title">Official ACCA AA Schedule, Isolated Stats &amp; Hardening</div>
-          <div class="wn-item-desc">Includes all 52 AA schedule days (21 Dec – 10 Feb, target 1 Mar 2027), strict AA stats isolation from FR, rapid modal transition guards, and safe localStorage fallbacks.</div>
+          <div class="wn-item-title">Logout Privacy, Past Exam Countdowns &amp; Visual Fixes</div>
+          <div class="wn-item-desc">Sign Out warns and clears local offline cache and deferred state. Fixed past exam "Today!" countdowns, splash screen sizing, countdown pill contrast, onboarding wrapping, reload header flash, and course-code error cleanup.</div>
         </div>
       </div>
     </div>
@@ -6257,19 +6354,19 @@ function checkAndNotify() {
 
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;background:rgba(46,213,115,0.08);border:1px solid rgba(46,213,115,0.25);padding:10px 16px;border-radius:12px;">
         <span style="font-size:1.1rem;">🟢</span>
-        <span style="font-size:0.86rem;color:var(--text);font-weight:600;">Today's Study Health: <span style="color:var(--green);font-weight:700;">Getting Started</span> — <span style="font-weight:400;color:var(--dim);">${isPostponed ? 'Exam date TBA. Keep studying at your own pace!' : daysToExam > 0 ? daysToExam + ' days until your exam. Start ticking off topics below!' : 'Your dashboard is ready — start studying!'}</span></span>
+        <span style="font-size:0.86rem;color:var(--text);font-weight:600;">Today's Study Health: <span style="color:var(--green);font-weight:700;">Getting Started</span> — <span style="font-weight:400;color:var(--dim);">${isPostponed ? 'Exam date TBA. Keep studying at your own pace!' : (examTarget && examTarget.rawDaysLeft < 0) ? 'Exam date has passed — great effort!' : daysToExam > 0 ? daysToExam + ' days until your exam. Start ticking off topics below!' : 'Your dashboard is ready — start studying!'}</span></span>
       </div>
 
       <div style="background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;">
         <div style="font-weight:800;color:var(--text);font-size:0.92rem;margin-bottom:12px;">Onboarding Checklist:</div>
         <div style="display:flex;flex-direction:column;gap:10px;font-size:0.9rem;color:var(--text);font-family:var(--font);">
-          <div style="display:flex;align-items:center;gap:10px;"><span style="color:var(--green);font-weight:900;font-family:var(--mono);">✓</span> Choose your exam target (<strong style="color:var(--blue);">${COURSE_CODES[activeCourse] || activeCourse}</strong>)</div>
-          <div style="display:flex;align-items:center;gap:10px;"><span style="color:var(--green);font-weight:900;font-family:var(--mono);">✓</span> Set your exam date (<strong style="color:var(--text);">${isPostponed ? 'Postponed (Date TBA)' : examDate.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})}</strong>)</div>
-          <div style="display:flex;align-items:center;gap:10px;"><span style="color:var(--green);font-weight:900;font-family:var(--mono);">✓</span> Explore your study syllabus below</div>
-          <div style="display:flex;align-items:center;gap:10px;"><span style="color:${step4Done ? 'var(--green)' : 'var(--accent)'};font-weight:900;font-family:var(--mono);">${step4Done ? '✓' : '◯'}</span> ${step4Done ? 'First topic completed!' : 'Complete your first topic below'}</div>
+          <div style="display:flex;align-items:flex-start;gap:10px;"><span style="color:var(--green);font-weight:900;font-family:var(--mono);flex-shrink:0;">✓</span><span style="flex:1;min-width:0;">Choose your exam target <span style="white-space:nowrap;">(<strong style="color:var(--blue);">${COURSE_CODES[activeCourse] || activeCourse}</strong>)</span></span></div>
+          <div style="display:flex;align-items:flex-start;gap:10px;"><span style="color:var(--green);font-weight:900;font-family:var(--mono);flex-shrink:0;">✓</span><span style="flex:1;min-width:0;">Set your exam date <span style="white-space:nowrap;">(<strong style="color:var(--text);">${isPostponed ? 'Date TBA' : examDate.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})}</strong>)</span></span></div>
+          <div style="display:flex;align-items:flex-start;gap:10px;"><span style="color:var(--green);font-weight:900;font-family:var(--mono);flex-shrink:0;">✓</span><span style="flex:1;min-width:0;">Explore your study syllabus below</span></div>
+          <div style="display:flex;align-items:flex-start;gap:10px;"><span style="color:${step4Done ? 'var(--green)' : 'var(--accent)'};font-weight:900;font-family:var(--mono);flex-shrink:0;">${step4Done ? '✓' : '◯'}</span><span style="flex:1;min-width:0;">${step4Done ? 'First topic completed!' : 'Complete your first topic below'}</span></div>
         </div>
         <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:0.82rem;color:var(--dim);font-family:var(--font);">
-          <strong style="color:var(--accent);">⚡ Quick Tip:</strong> Completing your first topics unlocks your automated <strong style="color:var(--text);">Smart Study Coach</strong> & AI schedule predictions!
+          <strong style="color:var(--accent);">⚡ Quick Tip:</strong> Completing your first topics unlocks your <strong style="color:var(--text);">Smart Study Coach</strong> and adaptive spaced-repetition insights!
         </div>
       </div>
 
@@ -6594,7 +6691,12 @@ const profileBtn=document.getElementById('profile-btn');
 const profileDrop=$('profile-drop');
 let dropOpen=false,_dropTouch=false;
 
-function closeDrop(){dropOpen=false;if(profileDrop){profileDrop.dataset.open='';}}
+function closeDrop(){
+  dropOpen=false;
+  if(profileDrop){profileDrop.dataset.open='';}
+  const cErr=$('pd-course-err'); if(cErr) cErr.textContent='';
+  const cInp=$('pd-course-input'); if(cInp && cErr) cInp.value='';
+}
 function toggleDrop(){ if(!profileDrop) return; dropOpen=!dropOpen; profileDrop.dataset.open=dropOpen?'1':''; }
 
 // touchend handles tap; preventDefault stops synthetic click from also firing
@@ -6690,31 +6792,66 @@ const el_settings_overlay = $('settings-overlay'); if(el_settings_overlay) el_se
 });
 
 const el_settings_name_save = $('settings-name-save'); if(el_settings_name_save) el_settings_name_save.addEventListener('click', async function() {
-  if(!auth.currentUser) return;
-  if(!navigator.onLine) { alert('You must be online to change your account name.'); return; }
-  const currentName = remoteData._displayName || auth.currentUser.displayName || '';
+  const msgEl = $('settings-name-msg');
+  const setMsg = (txt, color) => { if (msgEl) { msgEl.textContent = txt; msgEl.style.color = color; } };
   const nameInp = $('settings-name-input');
   if (!nameInp) return;
-  const newName = nameInp.value.trim();
-  if(newName !== '' && newName !== currentName) {
-    const btn = this;
-    btn.textContent = '...';
-    btn.disabled = true;
-    try {
-      await updateProfile(auth.currentUser, { displayName: newName });
-      remoteData._displayName = newName;
-      const av = $('profile-avatar'); if (av) av.textContent = newName.slice(0, 2).toUpperCase();
-      const pn = $('profile-name'); if (pn) pn.textContent = newName;
-      const pdn = $('pd-name'); if (pdn) pdn.textContent = newName;
-
-      btn.textContent = 'Saved!';
-      setTimeout(()=>btn.textContent='Save', 2000);
-    } catch(e) {
-      console.error(e);
-      alert('Failed to update name');
-      btn.textContent = 'Save';
-    }
-    btn.disabled = false;
+  const newName = nameInp.value.replace(/\s+/g, ' ').trim();
+  if (!newName) {
+    setMsg('Please enter a name.', 'var(--red)');
+    nameInp.focus();
+    return;
+  }
+  if(!auth.currentUser) {
+    setMsg('Sign in to change your account name.', 'var(--red)');
+    return;
+  }
+  if(!navigator.onLine) {
+    setMsg('You must be online to change your name.', 'var(--red)');
+    return;
+  }
+  const currentName = remoteData._displayName || auth.currentUser.displayName || '';
+  if (newName === currentName) {
+    setMsg('No changes made.', 'var(--dim)');
+    return;
+  }
+  const btn = this;
+  btn.textContent = '...';
+  btn.disabled = true;
+  setMsg('', 'var(--dim)');
+  try {
+    await updateProfile(auth.currentUser, { displayName: newName });
+    remoteData._displayName = newName;
+    nameInp.value = newName;
+    const av = $('profile-avatar'); if (av) av.textContent = newName.slice(0, 2).toUpperCase();
+    const pn = $('profile-name'); if (pn) pn.textContent = newName;
+    const pdn = $('pd-name'); if (pdn) pdn.textContent = newName;
+    setMsg('Name updated!', 'var(--green)');
+    btn.textContent = 'Saved!';
+    setTimeout(()=>{ btn.textContent='Save'; }, 2000);
+  } catch(e) {
+    console.error(e);
+    setMsg('Failed to update name. Please try again.', 'var(--red)');
+    btn.textContent = 'Save';
+  }
+  btn.disabled = false;
+});
+const el_settings_export_btn = $('settings-export-btn'); if(el_settings_export_btn) el_settings_export_btn.addEventListener('click', () => {
+  try {
+    const payload = { exportedAt: new Date().toISOString(), version: APP_VERSION, data: remoteData };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `study-tracker-backup-${ts()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    el_settings_export_btn.textContent = '✓ Backup Downloaded';
+    setTimeout(() => { el_settings_export_btn.textContent = 'Export Progress Backup (JSON)'; }, 2000);
+  } catch(e) {
+    console.error('Export failed:', e);
   }
 });
 
@@ -7773,7 +7910,7 @@ function renderAAScheduleModal() {
     summaryEl.innerHTML = `
       <div class="prog-row" style="margin-bottom:0;padding:13px 16px;">
         <div class="prog-top" style="margin-bottom:7px;">
-          <span style="font-size:0.68rem;">Class Sessions: <strong style="color:var(--text);font-size:0.78rem;">${doneSessions}/${totalSessions}</strong> · Weekly Exams: <strong style="color:var(--accent);font-size:0.78rem;">${weDone}/${weTotal}</strong></span>
+          <span style="font-size:0.68rem;">Syllabus Sessions: <strong style="color:var(--text);font-size:0.78rem;">${doneSessions}/${totalSessions}</strong> · Plus Weekly Exams: <strong style="color:var(--accent);font-size:0.78rem;">${weDone}/${weTotal}</strong></span>
           <strong style="font-size:0.95rem;">${pct}%</strong>
         </div>
         <div class="track" style="margin-bottom:0;height:6px;">
@@ -7944,6 +8081,24 @@ window.renderAAScheduleModal = renderAAScheduleModal;
 // ──────────────────────────────────────────────
 let _logSelectedTopics = new Set();
 
+function expandLogSubjectIds(subj, courseKey) {
+  if (!subj || !subj.ids) return [];
+  const c = courseKey || remoteData.activeCourse || DEFAULT_COURSE;
+  const pm = typeof getActivePartMap === 'function' ? getActivePartMap(c) : null;
+  if (c === 'AA26' && pm && pm.parentToChildren) {
+    const out = [];
+    subj.ids.forEach(id => {
+      const ch = pm.parentToChildren[id];
+      if (ch && ch.length > 0) out.push(...ch);
+      else out.push(id);
+    });
+    return out;
+  }
+  return [...subj.ids];
+}
+function fmtCountUnit(n, singular, plural) {
+  return `${n} ${n === 1 ? singular : plural}`;
+}
 function openLogSession() {
   const overlay = $('log-session-overlay');
   if (!overlay) return;
@@ -7951,11 +8106,11 @@ function openLogSession() {
   _logSelectedTopics.clear();
   updateLogCountBadge();
   const notesInput = $('ls-notes');
+  const active = remoteData.activeCourse || DEFAULT_COURSE;
   if (notesInput) {
     notesInput.value = '';
-    const active = remoteData.activeCourse || DEFAULT_COURSE;
     if (active === 'AA26') {
-      notesInput.placeholder = 'e.g. Audit Risk Basking Co...';
+      notesInput.placeholder = 'e.g. Audit Risk (Basking Co)...';
     } else if (active.startsWith('ACCA')) {
       notesInput.placeholder = 'e.g. Interpretation Ray Co...';
     } else {
@@ -7971,12 +8126,17 @@ function openLogSession() {
   if (timeInput) timeInput.value = new Date(now.getTime() - 3600000).toTimeString().slice(0, 5);
   if (endTimeInput) endTimeInput.value = now.toTimeString().slice(0, 5);
 
-  const { subjs, labels } = getCourseData();
+  const { subjs } = getCourseData();
   const select = $('ls-subject');
   if (select) {
+    const unitSg = active === 'AA26' ? 'session' : 'topic';
+    const unitPl = active === 'AA26' ? 'sessions' : 'topics';
     select.innerHTML = Object.entries(subjs)
       .filter(([k, v]) => k !== 'exam' && k !== 'mocks' && k !== 'aa_exams' && v.ids && v.ids.length > 0)
-      .map(([k, v]) => `<option value="${k}">${v.n} (${v.ids.length} topics)</option>`)
+      .map(([k, v]) => {
+        const expIds = expandLogSubjectIds(v, active);
+        return `<option value="${k}">${escapeHTML(v.n)} (${fmtCountUnit(expIds.length, unitSg, unitPl)})</option>`;
+      })
       .join('');
   }
 
@@ -8004,12 +8164,14 @@ window.closeLogSession = closeLogSession;
 
 window.openReviseLogSession = function(id) {
   openLogSession();
-  const pmRevise = typeof getActivePartMap === 'function' ? getActivePartMap() : null;
-  const targetId = (pmRevise && pmRevise.childToParent[id]) ? pmRevise.childToParent[id] : id;
+  const activeC = remoteData.activeCourse || DEFAULT_COURSE;
+  const pmRevise = typeof getActivePartMap === 'function' ? getActivePartMap(activeC) : null;
+  const targetId = (activeC !== 'AA26' && pmRevise && pmRevise.childToParent[id]) ? pmRevise.childToParent[id] : id;
   const { subjs } = typeof getCourseData === 'function' ? getCourseData() : {subjs:{}};
   let foundSubj = null;
   for (const [subjKey, subjVal] of Object.entries(subjs)) {
-    if (subjVal.ids && (subjVal.ids.includes(targetId) || subjVal.ids.includes(id))) {
+    const exp = expandLogSubjectIds(subjVal, activeC);
+    if (subjVal.ids && (subjVal.ids.includes(targetId) || subjVal.ids.includes(id) || exp.includes(id))) {
       foundSubj = subjKey;
       break;
     }
@@ -8048,16 +8210,19 @@ function renderLogTopics() {
     return;
   }
 
+  const active = remoteData.activeCourse || DEFAULT_COURSE;
+  const expIds = expandLogSubjectIds(subj, active);
+
   if (selectAllBtn) {
     selectAllBtn.style.display = 'inline-block';
-    const allSelected = subj.ids.length > 0 && subj.ids.every(id => _logSelectedTopics.has(id));
+    const allSelected = expIds.length > 0 && expIds.every(id => _logSelectedTopics.has(id));
     selectAllBtn.textContent = allSelected ? '✖ Unselect All' : '✔ Select All';
     selectAllBtn.style.color = allSelected ? 'var(--red)' : 'var(--blue)';
     selectAllBtn.style.borderColor = allSelected ? 'rgba(224,80,80,0.3)' : 'rgba(84,162,255,0.3)';
     selectAllBtn.style.background = allSelected ? 'rgba(224,80,80,0.08)' : 'rgba(84,162,255,0.08)';
   }
 
-  container.innerHTML = subj.ids.map(id => {
+  container.innerHTML = expIds.map(id => {
     const isChecked = _logSelectedTopics.has(id);
     return `
       <label style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:${isChecked ? 'rgba(84,162,255,0.14)' : 'var(--s2)'};border:1.5px solid ${isChecked ? 'var(--blue)' : 'var(--border)'};border-radius:12px;cursor:pointer;transition:background-color 0.15s,border-color 0.15s,color 0.15s;font-size:0.86rem;color:${isChecked ? 'var(--blue)' : 'var(--text)'};font-weight:${isChecked ? '700' : '600'};">
@@ -8102,13 +8267,14 @@ function toggleSelectAllLogTopics() {
   if (!select) return;
   const { subjs } = getCourseData();
   const subj = subjs[select.value];
-  if (!subj || !subj.ids || !subj.ids.length) return;
+  const expIds = expandLogSubjectIds(subj);
+  if (!expIds.length) return;
 
-  const allSelected = subj.ids.every(id => _logSelectedTopics.has(id));
+  const allSelected = expIds.every(id => _logSelectedTopics.has(id));
   if (allSelected) {
-    subj.ids.forEach(id => _logSelectedTopics.delete(id));
+    expIds.forEach(id => _logSelectedTopics.delete(id));
   } else {
-    subj.ids.forEach(id => _logSelectedTopics.add(id));
+    expIds.forEach(id => _logSelectedTopics.add(id));
   }
   renderLogTopics();
   updateLogCountBadge();
@@ -8377,6 +8543,8 @@ function deleteLoggedSession(id) {
   if (typeof renderRevisions === 'function') renderRevisions();
   if (typeof renderProductivityCorrelator === 'function') renderProductivityCorrelator();
   renderStatsLoggedSessions();
+  if (typeof checkAndNotify === 'function') { clearTimeout(window._coachTimer); checkAndNotify(); }
+  if (typeof isOverlayOpen === 'function' && isOverlayOpen('stats-overlay') && typeof openStats === 'function') openStats(true);
 }
 window.deleteLoggedSession = deleteLoggedSession;
 
@@ -8440,6 +8608,8 @@ function clearAllLoggedSessions() {
   }
   if (typeof renderProductivityCorrelator === 'function') renderProductivityCorrelator();
   renderStatsLoggedSessions();
+  if (typeof checkAndNotify === 'function') { clearTimeout(window._coachTimer); checkAndNotify(); }
+  if (typeof isOverlayOpen === 'function' && isOverlayOpen('stats-overlay') && typeof openStats === 'function') openStats(true);
 }
 window.clearAllLoggedSessions = clearAllLoggedSessions;
 
@@ -8602,6 +8772,18 @@ async function saveLogSession() {
         const caaBox = document.querySelector(`.aa-sched-cb[data-aa-id="${cid}"]`);
         if (caaBox) caaBox.checked = true;
       });
+    } else if (pmLog && pmLog.childToParent[id]) {
+      const pid = pmLog.childToParent[id];
+      const siblings = pmLog.parentToChildren[pid] || [];
+      const allDone = siblings.length > 0 && siblings.every(cid => !!remoteData[cid]);
+      if (allDone && !remoteData[pid]) {
+        remoteData[pid] = true;
+        if (!remoteData._sr) remoteData._sr = {};
+        if (!remoteData._sr[pid] || !remoteData._sr[pid].next) {
+          remoteData._sr[pid] = { completed: dateVal, lastRev: dateVal, count: 0, next: addDaysStr(dateVal, 1), ease: 2.5, interval: 1 };
+        }
+        const pBox = document.getElementById(pid); if (pBox) pBox.checked = true;
+      }
     }
   });
 
@@ -8645,6 +8827,8 @@ async function saveLogSession() {
   if (typeof renderRevisions === 'function') renderRevisions();
   if (typeof renderProductivityCorrelator === 'function') renderProductivityCorrelator();
   if (typeof renderStatsLoggedSessions === 'function') renderStatsLoggedSessions();
+  if (typeof checkAndNotify === 'function') { clearTimeout(window._coachTimer); checkAndNotify(); }
+  if (typeof isOverlayOpen === 'function' && isOverlayOpen('stats-overlay') && typeof openStats === 'function') openStats(true);
 
   if (typeof logAppEvent === 'function') logAppEvent('study_session_logged', { topics_count: topicIds.length, course: remoteData.activeCourse || DEFAULT_COURSE });
   if (typeof triggerConfetti === 'function') triggerConfetti();
